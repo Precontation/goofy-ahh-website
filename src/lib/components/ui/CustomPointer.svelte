@@ -91,26 +91,24 @@
 />
 <svelte:body onmouseleave={() => (shown = false)} />
 
-{#if shown}
-	<div
-		class="mouse-div [view-transition-name:cursor]"
-		style:transform="translate({x}px, {y}px) rotate({rotation.current}deg) scale({scale.current *
-			100}%)"
-	>
-		{#if cursor === 'text'}
-			<TextCursor class="-translate-x-3 -translate-y-3" {color} />
-		{:else if cursor === 'pointer'}
-			<Pointer
-				class="-translate-x-2"
-				{color}
-				{fill}
-				style="background: linear-gradient({fill}, {fill}) 6px 10px / 12px 5px no-repeat"
-			/>
-		{:else}
-			<MousePointer2 {color} {fill} />
-		{/if}
-	</div>
-{/if}
+<div
+	class={['mouse-div [view-transition-name:cursor]', !shown && 'opacity-0']}
+	style:transform="translate({x}px, {y}px) rotate({rotation.current}deg) scale({scale.current *
+		100}%)"
+>
+	{#if cursor === 'text'}
+		<TextCursor class="-translate-x-3 -translate-y-3" {color} />
+	{:else if cursor === 'pointer'}
+		<Pointer
+			class="-translate-x-2"
+			{color}
+			{fill}
+			style="background: linear-gradient({fill}, {fill}) 6px 10px / 12px 5px no-repeat"
+		/>
+	{:else}
+		<MousePointer2 {color} {fill} />
+	{/if}
+</div>
 
 <style>
 	.mouse-div {
