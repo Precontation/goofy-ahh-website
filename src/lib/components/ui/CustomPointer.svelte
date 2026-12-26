@@ -63,8 +63,16 @@
 	};
 </script>
 
+<svelte:document
+	onpointerover={(e) => {
+		if (!e || !e.target) return;
+		if (e.target instanceof HTMLIFrameElement) shown = false;
+	}}
+/>
+
 <svelte:window
 	onmousemove={handleMouseMoved}
+	onmouseleave={() => (shown = false)}
 	ondragstart={() => {
 		dragging = true;
 		shown = false;

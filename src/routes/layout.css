@@ -79,4 +79,8 @@
 	::view-transition-new(active-card) {
 		height: 100%;
 	}
+
+	::view-transition-group(active-card) {
+		animation-duration: 0.4s;
+	}
 }
