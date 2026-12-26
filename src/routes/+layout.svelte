@@ -34,7 +34,7 @@
 
 <footer class="mt-auto w-full text-center">
 	<span>© 2026</span>
-	<a href={resolve('precontation')}>Precontation</a>
+	<a href="https://precontation.me" target="_blank" rel="noopener noreferrer"> Precontation </a>
 	<span>•</span>
 	<a href={resolve('about')}>About this Website</a>
 </footer>

@@ -18,7 +18,10 @@
 
 <p>Tl;dr: i was bored and decided to have some fun with ui</p>
 <br />
-<Card title="Who am I, exactly?" description="The names 'contation. Precontation">
+<Card
+	title="Who am I, exactly? (And more importantly, what's this site?)"
+	description="The names 'contation. Precontation"
+>
 	<div class="flex gap-5">
 		<img src={Avatar} alt="Precontation's avatar" class="h-75 w-75 self-center rounded-round" />
 		<SpeechBubble>
