@@ -13,6 +13,7 @@
 	let loaded = $state(false);
 	let cursor = $state('auto'); // for example: pointer, text, default, none
 	let color = 'black';
+	let fill = 'white';
 
 	let rotation = new Tween(0, {
 		duration: ROTATION_SPEED,
@@ -30,13 +31,17 @@
 
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const handleMouseMoved = (e: MouseEvent) => {
-		rotation.target = clamp((e.clientX - x) * ROTATION_MULTIPLIER, ROTATION_MIN, ROTATION_MAX);
+		if (loaded)
+			rotation.target = clamp((e.clientX - x) * ROTATION_MULTIPLIER, ROTATION_MIN, ROTATION_MAX);
 		x = e.clientX;
 		y = e.clientY;
 		loaded = true;
 
 		if (e.target instanceof Element) {
+			const html = document.documentElement;
+			html.classList.remove('custom-cursor');
 			cursor = getComputedStyle(e.target).cursor;
+			html.classList.add('custom-cursor');
 		}
 
 		clearTimeout(timer);
@@ -51,12 +56,17 @@
 
 {#if loaded}
 	<div class="mouse-div" style:transform="translate({x}px, {y}px) rotate({rotation.current}deg)">
-		{#if cursor == 'text'}
-			<TextCursor {color} />
-		{:else if (cursor = 'pointer')}
-			<Pointer {color} />
+		{#if cursor === 'text'}
+			<TextCursor class="-translate-x-3 -translate-y-3" {color} />
+		{:else if cursor === 'pointer'}
+			<Pointer
+				class="-translate-x-2"
+				{color}
+				{fill}
+				style="background: linear-gradient({fill}, {fill}) 6px 10px / 12px 5px no-repeat"
+			/>
 		{:else}
-			<MousePointer2 {color} />
+			<MousePointer2 {color} {fill} />
 		{/if}
 	</div>
 {/if}
@@ -70,7 +80,8 @@
 		z-index: 10;
 	}
 
-	:global(html.custom-cursor) {
-		cursor: none;
+	:global(html.custom-cursor),
+	:global(html.custom-cursor *) {
+		cursor: none !important;
 	}
 </style>

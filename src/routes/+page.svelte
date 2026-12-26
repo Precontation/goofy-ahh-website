@@ -1,2 +1,11 @@
+<script>
+	import Card from '#lib/components/ui/Card.svelte';
+	import CodeInput from '#lib/components/ui/CodeInput/CodeInput.svelte';
+</script>
+
 <h1>Welcome to this goofy ahh website!</h1>
-<p>Here's a riddle for ya:</p>
+<p>Let's start with something easy.</p>
+<br />
+<Card title="What's the secret code" description="Look everywhere :)">
+	<CodeInput answer={123456} />
+</Card>
