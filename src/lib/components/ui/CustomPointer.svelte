@@ -23,7 +23,7 @@
 		easing: cubicOut
 	});
 
-	let scale = new Tween(0, {
+	let scale = new Tween(1, {
 		duration: MOUSE_DOWN_SCALE_SPEED,
 		easing: cubicOut
 	});
