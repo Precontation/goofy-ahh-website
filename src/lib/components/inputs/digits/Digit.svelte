@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ChevronDown, ChevronUp, RotateCcw } from '@lucide/svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
 
 	let { value = $bindable(), wrap }: { value: number; wrap: boolean } = $props();
 	let busy = $state(false);
@@ -12,11 +13,16 @@
 
 	const incrementInput = async (positive: boolean = true) => {
 		if (!card) return;
+		const amount = positive ? 1 : -1;
+		if (prefersReducedMotion.current) {
+			if (wrap) value = (((value + amount) % 10) + 10) % 10;
+			else value += amount;
+			return;
+		}
+
 		busyIndex += 1;
 		const myBusyIndex = busyIndex;
 		busy = true;
-
-		const amount = positive ? 1 : -1;
 
 		const out = card.animate(
 			{ transform: [tilt(0), tilt(amount * 90)] },
