@@ -1,6 +1,7 @@
 <script lang="ts">
 	import GoofyGoober from '#lib/assets/goofy-goober.png';
 	import Card from '#lib/components/ui/Card.svelte';
+	import SpeechBubble from '#lib/components/ui/SpeechBubble.svelte';
 	import { page } from '$app/state';
 </script>
 
@@ -23,14 +24,14 @@
 					alt="Mascot"
 					class="pointer-events-none w-100 animate-bounce select-none [image-rendering:pixelated]"
 				/>
-				<div class="speech-bubble">
+				<SpeechBubble>
 					<p>
 						Hi guys!! im goofy goober, the gooberful mascot of this gooberful website. idk what to
 						say so im just gonna sing a song. uh ok 1 2 3 go ronny drops his engine, godoh do do do
 						dodo, ronny ok idk what goes after that so next up we have
 						lalalalallalalalalalalalalalala isnt that a great song? yeah ok bye now!
 					</p>
-				</div>
+				</SpeechBubble>
 			</div>
 		</Card>
 	{:else}
@@ -38,28 +39,3 @@
 		<p>{page.error?.message ?? 'Something went wrong.'}</p>
 	{/if}
 </main>
-
-<style>
-	.speech-bubble {
-		position: relative;
-		background: white;
-		width: 100%;
-		padding: 3em;
-		align-content: center;
-		border-radius: var(--radius-round);
-	}
-
-	.speech-bubble:after {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 50%;
-		width: 0;
-		height: 0;
-		border: 1em solid transparent;
-		border-right-color: white;
-		border-left: 0;
-		margin-top: -1em;
-		margin-left: -1em;
-	}
-</style>
