@@ -13,12 +13,13 @@
 
 <CustomMouse />
 
-<div class="page card overflow-clip">
+<div class="page card">
 	<main class="h-full">
 		{@render children()}
 	</main>
-	<footer class="w-full text-center">
-		<span>© 2026</span>
-		<a href="https://precontation.me" target="_blank" rel="noopener noreferrer"> Precontation </a>
-	</footer>
 </div>
+
+<footer class="mt-auto w-full text-center">
+	<span>© 2026</span>
+	<a href="https://precontation.me" target="_blank" rel="noopener noreferrer"> Precontation </a>
+</footer>

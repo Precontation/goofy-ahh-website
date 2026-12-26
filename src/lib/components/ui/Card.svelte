@@ -11,7 +11,7 @@
 <div class="card flex flex-col gap-5 p-10">
 	<div>
 		<h2>{title}</h2>
-		<p class="text-muted">{description}</p>
+		<p class="italic">{description}</p>
 	</div>
 	{#if children}
 		{@render children()}
