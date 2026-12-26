@@ -15,6 +15,7 @@
 	let y = $state(0);
 	let shown = $state(false);
 	let cursor = $state('auto'); // for example: pointer, text, default, none
+	let dragging = false;
 	let color = 'black';
 	let fill = 'white';
 
@@ -39,6 +40,8 @@
 
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const handleMouseMoved = (e: MouseEvent) => {
+		if (dragging) return;
+
 		if (shown)
 			rotation.target = clamp((e.clientX - x) * ROTATION_MULTIPLIER, ROTATION_MIN, ROTATION_MAX);
 		x = e.clientX;
@@ -62,8 +65,17 @@
 
 <svelte:window
 	onmousemove={handleMouseMoved}
+	ondragstart={() => {
+		dragging = true;
+		shown = false;
+		scale.target = 1;
+	}}
+	ondragend={() => {
+		dragging = false;
+	}}
 	onmousedown={() => {
 		scale.target = MOUSE_DOWN_SCALE_MODIFIER;
+		dragging = false;
 	}}
 	onmouseup={() => {
 		scale.target = 1;
