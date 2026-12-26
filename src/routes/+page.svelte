@@ -7,5 +7,5 @@
 <p>Let's start with something easy.</p>
 <br />
 <Card title="What's the secret code" description="Look everywhere :)">
-	<CodeInput answer={123456} />
+	<CodeInput answer={123456} wrap={true} />
 </Card>
