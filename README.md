@@ -2,4 +2,5 @@
 
 I'm just having fun with some UI stuff :) tweens are amazing in every language
 
-To try the website, visit https://goofy-ahh-website.precontation.me
+**Play it:** https://goofy-ahh-website-c46.pages.dev
+**Version submitted for review of a certain thing:** https://2bf3702b.goofy-ahh-website-c46.pages.dev
