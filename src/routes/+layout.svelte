@@ -1,6 +1,6 @@
 <script lang="ts">
 	import favicon from '#lib/assets/favicon.svg';
-	import CustomMouse from '#lib/components/ui/CustomPointer.svelte';
+	import CustomPointer from '#lib/components/ui/CustomPointer.svelte';
 	import { onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { LayoutProps } from './$types';
@@ -24,7 +24,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<CustomMouse />
+<CustomPointer />
 
 <div class="page card">
 	<main class="h-full">

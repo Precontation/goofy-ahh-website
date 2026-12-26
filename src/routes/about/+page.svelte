@@ -1,18 +1,12 @@
 <script>
 	import Avatar from '#lib/assets/avatar.png';
-	import Card from '#lib/components/ui/Card.svelte';
-	import SpeechBubble from '#lib/components/ui/SpeechBubble.svelte';
-	import { ChevronLeft } from '@lucide/svelte';
+	import Card from '#lib/components/displays/Card.svelte';
+	import SpeechBubble from '#lib/components/displays/SpeechBubble.svelte';
+	import BackButton from '#lib/components/ui/BackButton.svelte';
 </script>
 
-<div class="flex items-center gap-5">
-	<button
-		class="card back-button [view-transition-name:active-card]"
-		aria-label="back"
-		onclick={() => history.back()}
-	>
-		<ChevronLeft class="[view-transition-name:back-chevron]" />
-	</button>
+<div class="flex gap-5">
+	<BackButton />
 	<h1>About this website!</h1>
 </div>
 
@@ -36,17 +30,3 @@
 		</SpeechBubble>
 	</div>
 </Card>
-
-<style>
-	.back-button {
-		transition: scale 0.2s ease-in-out;
-	}
-
-	.back-button:hover {
-		scale: 110%;
-	}
-
-	.back-button:active {
-		scale: 90%;
-	}
-</style>

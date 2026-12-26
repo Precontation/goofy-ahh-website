@@ -83,4 +83,15 @@
 	::view-transition-group(active-card) {
 		animation-duration: 0.4s;
 	}
+
+	::view-transition-group(cursor) {
+		animation: none;
+		z-index: 999;
+	}
+	::view-transition-old(cursor) {
+		display: none;
+	}
+	::view-transition-new(cursor) {
+		animation: none;
+	}
 }

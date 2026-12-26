@@ -93,7 +93,7 @@
 
 {#if shown}
 	<div
-		class="mouse-div"
+		class="mouse-div [view-transition-name:cursor]"
 		style:transform="translate({x}px, {y}px) rotate({rotation.current}deg) scale({scale.current *
 			100}%)"
 	>

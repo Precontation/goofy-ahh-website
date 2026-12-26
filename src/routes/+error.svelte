@@ -1,7 +1,8 @@
 <script lang="ts">
 	import GoofyGoober from '#lib/assets/goofy-goober.png';
-	import Card from '#lib/components/ui/Card.svelte';
-	import SpeechBubble from '#lib/components/ui/SpeechBubble.svelte';
+	import Card from '#lib/components/displays/Card.svelte';
+	import SpeechBubble from '#lib/components/displays/SpeechBubble.svelte';
+	import BackButton from '#lib/components/ui/BackButton.svelte';
 	import { page } from '$app/state';
 </script>
 
@@ -11,7 +12,10 @@
 
 <main>
 	{#if page.status === 404}
-		<h1>404</h1>
+		<div class="flex gap-5">
+			<BackButton />
+			<h1>404</h1>
+		</div>
 		<p>Not Found</p>
 		<br />
 		<Card
