@@ -26,7 +26,7 @@
 
 <CustomPointer />
 
-<div class="page card">
+<div class="page card [view-transition-name:background-card]">
 	<main class="h-full">
 		{@render children()}
 	</main>

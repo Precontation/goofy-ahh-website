@@ -5,6 +5,10 @@
 	import BackButton from '#lib/components/ui/BackButton.svelte';
 </script>
 
+<head>
+	<title>About - Goofy ahh website</title>
+</head>
+
 <div class="flex gap-5">
 	<BackButton />
 	<h1>About this website!</h1>
