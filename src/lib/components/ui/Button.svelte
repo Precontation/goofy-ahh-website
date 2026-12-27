@@ -31,6 +31,7 @@
 		position: relative;
 		display: inline-grid;
 		align-self: center;
+		border-radius: var(--radius-round);
 	}
 
 	.button-face {

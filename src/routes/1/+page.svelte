@@ -40,14 +40,14 @@
 <br />
 
 <Card activeCard={true}>
-	<h2 class="self-center">
-		Enter code to reach puzzle 2:
-		<br />
-		<form onsubmit={handleSend} class="flex gap-3">
-			<code>
-				{page.url.origin}/2?answer=<input bind:value placeholder="Type here..." />
-			</code>
-			<Button ariaLabel="send" type="submit"><Send class="pointer-events-none" /></Button>
-		</form>
-	</h2>
+	<h2 class="self-center">Enter code to reach puzzle 2:</h2>
+	<form
+		onsubmit={handleSend}
+		class="flex w-full content-center items-center justify-center gap-3 rounded-round text-3xl"
+	>
+		<code>
+			{page.url.origin}/2?answer=<input bind:value placeholder="Type here..." />
+		</code>
+		<Button ariaLabel="send" type="submit"><Send class="pointer-events-none" /></Button>
+	</form>
 </Card>

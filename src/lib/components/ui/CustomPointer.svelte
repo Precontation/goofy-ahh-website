@@ -55,6 +55,7 @@
 			const html = document.documentElement;
 			html.classList.remove('custom-cursor');
 			cursor = getComputedStyle(e.target).cursor;
+			console.log(e.target);
 			html.classList.add('custom-cursor');
 		}
 
