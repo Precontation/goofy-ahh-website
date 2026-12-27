@@ -17,10 +17,9 @@
 		<DigitsInput answer={123456} wrap={true} />
 		<SpeechBubble>
 			<p>Come back here once you've solved everything!</p>
-			<div class="flex gap-1">
-				<p>To start, go</p>
-				<a href={resolve('/tutorial')}>here.</a>
-			</div>
+			<p class="w-fit">
+				To start, go <a class="-mx-1 inline-block px-1" href={resolve('/tutorial')}>here.</a>
+			</p>
 		</SpeechBubble>
 	</div>
 </Card>
