@@ -1,0 +1,48 @@
+/* Modified from https://prismic.io/blog/css-background-effects */
+
+html {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+}
+
+.bg {
+	animation: slide 15s ease-in-out infinite alternate;
+	background-image: linear-gradient(
+		-60deg,
+		rgb(206 171 128 / 50%) 33%,
+		rgb(128 205 206 / 50%) 33% 66%,
+		rgb(135 133 184 / 50%) 66%
+	);
+	bottom: 0;
+	left: -50%;
+	opacity: 0.5;
+	position: fixed;
+	right: -50%;
+	top: 0;
+	z-index: -1;
+}
+
+.bg2 {
+	animation-direction: alternate-reverse;
+	animation-duration: 18s;
+}
+
+.bg3 {
+	animation-duration: 20s;
+}
+
+h1 {
+	font-family: monospace;
+}
+
+@keyframes slide {
+	0% {
+		transform: translateX(-25%);
+	}
+	100% {
+		transform: translateX(25%);
+	}
+}

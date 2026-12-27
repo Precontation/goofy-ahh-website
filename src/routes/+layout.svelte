@@ -1,5 +1,6 @@
 <script lang="ts">
 	import favicon from '#lib/assets/favicon.svg';
+	import Background from '#lib/components/Background/Background.svelte';
 	import CustomPointer from '#lib/components/ui/CustomPointer.svelte';
 	import { onNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -24,6 +25,7 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
+<Background />
 <CustomPointer />
 
 <div class="page card [view-transition-name:background-card]">
