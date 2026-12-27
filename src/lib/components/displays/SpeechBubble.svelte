@@ -1,10 +1,21 @@
-<script>
-	let { children } = $props();
+<script module>
+	let count = $state(0);
 </script>
 
-<div class="speech-bubble">
+<script>
+	import { onMount } from 'svelte';
+
+	let { children } = $props();
+
+	onMount(() => {
+		count++;
+		return () => count--;
+	});
+</script>
+
+<aside class="speech-bubble" style:view-transition-name={count === 1 ? 'speech-bubble' : 'none'}>
 	{@render children()}
-</div>
+</aside>
 
 <style>
 	@reference '#layout.css';
@@ -32,6 +43,16 @@
 		border-left: 0;
 		margin-top: -1em;
 		margin-left: -0.75em;
+	}
+
+	::view-transition-old(speech-bubble),
+	::view-transition-new(speech-bubble) {
+		height: 100%;
+	}
+
+	::view-transition-group(speech-bubble) {
+		animation-duration: 1s;
+		animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
 	}
 
 	@variant max-md {
