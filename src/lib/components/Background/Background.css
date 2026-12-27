@@ -1,13 +1,5 @@
 /* Modified from https://prismic.io/blog/css-background-effects */
 
-html {
-	height: 100%;
-}
-
-body {
-	margin: 0;
-}
-
 .bg {
 	animation: slide 15s ease-in-out infinite alternate;
 	background-image: linear-gradient(
@@ -32,10 +24,6 @@ body {
 
 .bg3 {
 	animation-duration: 20s;
-}
-
-h1 {
-	font-family: monospace;
 }
 
 @keyframes slide {
