@@ -18,6 +18,7 @@
 	let dragging = false;
 	let color = 'black';
 	let fill = 'white';
+	let hoverElement: Element | undefined;
 
 	let rotation = new Tween(0, {
 		duration: ROTATION_SPEED,
@@ -39,7 +40,8 @@
 	const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
 	let timer: ReturnType<typeof setTimeout> | undefined;
-	const handleMouseMoved = (e: MouseEvent) => {
+	const handleMouseMoved = (e: PointerEvent) => {
+		if (e.pointerType !== 'mouse') return;
 		if (dragging) return;
 
 		if (shown)
@@ -48,7 +50,8 @@
 		y = e.clientY;
 		shown = true;
 
-		if (e.target instanceof Element) {
+		if (e.target instanceof Element && e.target !== hoverElement) {
+			hoverElement = e.target;
 			const html = document.documentElement;
 			html.classList.remove('custom-cursor');
 			cursor = getComputedStyle(e.target).cursor;
@@ -71,8 +74,7 @@
 />
 
 <svelte:window
-	onmousemove={handleMouseMoved}
-	onmouseleave={() => (shown = false)}
+	onpointermove={handleMouseMoved}
 	ondragstart={() => {
 		dragging = true;
 		shown = false;
@@ -81,15 +83,16 @@
 	ondragend={() => {
 		dragging = false;
 	}}
-	onmousedown={() => {
+	onpointerdown={(e) => {
+		if (e.pointerType !== 'mouse') return;
 		scale.target = MOUSE_DOWN_SCALE_MODIFIER;
 		dragging = false;
 	}}
-	onmouseup={() => {
+	onpointerup={() => {
 		scale.target = 1;
 	}}
 />
-<svelte:body onmouseleave={() => (shown = false)} />
+<svelte:body onpointerleave={() => (shown = false)} />
 
 <div
 	class={['mouse-div [view-transition-name:cursor]', !shown && 'opacity-0']}
