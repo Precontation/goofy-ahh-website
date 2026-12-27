@@ -17,23 +17,38 @@
 	} = $props();
 </script>
 
-<button class={['card', className]} aria-label={ariaLabel} {onclick} {type}>
-	{#if children}
-		{@render children()}
-	{/if}
-</button>
+<div class="wrapper">
+	<div class={['button-face card', className]}>
+		{#if children}
+			{@render children()}
+		{/if}
+	</div>
+	<button class="hitbox" aria-label={ariaLabel} {onclick} {type}> </button>
+</div>
 
 <style>
-	button {
-		transition: scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+	.wrapper {
+		position: relative;
+		display: inline-grid;
 		align-self: center;
 	}
 
-	button:hover {
+	.button-face {
+		transition: scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+
+	.hitbox {
+		position: absolute;
+		inset: 0;
+		border-radius: var(--radius-round);
+		opacity: 0;
+	}
+
+	.wrapper:has(.hitbox:hover) .button-face {
 		scale: 110%;
 	}
 
-	button:active {
+	.wrapper:has(.hitbox:active) .button-face {
 		scale: 90%;
 	}
 </style>

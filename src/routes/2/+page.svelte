@@ -1,23 +1,21 @@
 <script>
 	import Card from '#lib/components/displays/Card.svelte';
 	import ErrorDisplay from '#lib/components/displays/ErrorDisplay.svelte';
-	import Button from '#lib/components/ui/Button.svelte';
 	import { PUZZLE_1_CODE } from '#lib/consts/codes.ts';
 	import { page } from '$app/state';
-	import { Send } from '@lucide/svelte';
 
 	let answer = $derived(page.url.searchParams.get('answer'));
 </script>
 
+<head>
+	<title>Puzzle 2 - Goofy ahh website</title>
+</head>
 {#if answer === PUZZLE_1_CODE}
 	<h1>Correct!</h1>
 	<h1>Puzzle 2!</h1>
 
 	<Card activeCard={true}>
-		<h2 class="self-center">
-			Enter code to reach puzzle 2:
-			<Button ariaLabel="send"><Send /></Button>
-		</h2>
+		<h2 class="self-center">Unfinished</h2>
 	</Card>
 {:else}
 	<ErrorDisplay

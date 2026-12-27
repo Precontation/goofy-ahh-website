@@ -43,11 +43,11 @@
 	<h2 class="self-center">
 		Enter code to reach puzzle 2:
 		<br />
-		<form onsubmit={handleSend}>
+		<form onsubmit={handleSend} class="flex gap-3">
 			<code>
 				{page.url.origin}/2?answer=<input bind:value placeholder="Type here..." />
 			</code>
-			<Button ariaLabel="send" type="submit"><Send /></Button>
+			<Button ariaLabel="send" type="submit"><Send class="pointer-events-none" /></Button>
 		</form>
 	</h2>
 </Card>
