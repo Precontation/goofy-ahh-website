@@ -23,6 +23,6 @@
 		pageTitle="Wrong answer!"
 		cardTitle="Incorrect code..."
 		cardDescription="You got this!"
-		gooberSpeech="If you want a hint, just look up... unless you use a couple specific vertical-style browsers :)"
+		gooberSpeech="If you want a hint, go back and just look up... unless you use a couple specific vertical-style browsers :)"
 	/>
 {/if}
