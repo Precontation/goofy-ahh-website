@@ -17,7 +17,10 @@
 		<DigitsInput answer={123456} wrap={true} />
 		<SpeechBubble>
 			<p>Come back here once you've solved everything!</p>
-			<p>To start, go <a href={resolve('/1')}>here.</a></p>
+			<div class="flex gap-1">
+				<p>To start, go</p>
+				<a href={resolve('/1')}>here.</a>
+			</div>
 		</SpeechBubble>
 	</div>
 </Card>

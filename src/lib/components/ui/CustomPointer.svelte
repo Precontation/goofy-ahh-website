@@ -116,6 +116,7 @@
 
 <style>
 	.mouse-div {
+		transform-origin: top left;
 		pointer-events: none;
 		position: fixed;
 		top: 0;
