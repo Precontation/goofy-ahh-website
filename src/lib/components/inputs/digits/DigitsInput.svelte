@@ -8,7 +8,7 @@
 	let input: Array<number> = $state(new Array(answer.toString().length).fill(0));
 </script>
 
-<div class="card flex w-fit overflow-visible p-2">
+<div class="card flex w-fit self-center overflow-visible p-2">
 	{#each answer.toString() as _, i}
 		<Digit value={input[i]} {wrap} />
 	{/each}

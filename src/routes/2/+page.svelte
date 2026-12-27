@@ -7,12 +7,13 @@
 	let answer = $derived(page.url.searchParams.get('answer'));
 </script>
 
-<head>
+<svelte:head>
 	<title>Puzzle 2 - Goofy ahh website</title>
-</head>
+</svelte:head>
 {#if answer === PUZZLE_1_CODE}
 	<h1>Correct!</h1>
 	<h1>Puzzle 2!</h1>
+	<br />
 
 	<Card activeCard={true}>
 		<h2 class="self-center">Unfinished</h2>

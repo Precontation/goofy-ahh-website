@@ -44,7 +44,7 @@
 	};
 </script>
 
-<div class={['code', { busy }]}>
+<div class={['code select-none', { busy }]}>
 	<div class="flipper" bind:this={card} aria-hidden="true">
 		<div class="face card flex flex-col">
 			<div class="card selectable shadow-none">
@@ -81,6 +81,8 @@
 </div>
 
 <style>
+	@reference '#layout.css';
+
 	.face {
 		font-size: larger;
 		transition: transform 0.2s ease-out;
@@ -98,20 +100,22 @@
 		visibility: hidden;
 	}
 
-	.code:not(.busy):hover .face {
-		transform: scale(103%);
-	}
-
 	.code:nth-child(even) {
 		z-index: 1;
 	}
 
-	.code:not(.busy):has(button:first-child:hover) .face {
-		transform: perspective(600px) rotateX(10deg);
-	}
+	@media (hover: hover) {
+		.code:not(.busy):hover .face {
+			transform: scale(103%);
+		}
 
-	.code:not(.busy):has(button:last-child:hover) .face {
-		transform: perspective(600px) rotateX(-10deg);
+		.code:not(.busy):has(button:first-child:hover) .face {
+			transform: perspective(600px) rotateX(10deg);
+		}
+
+		.code:not(.busy):has(button:last-child:hover) .face {
+			transform: perspective(600px) rotateX(-10deg);
+		}
 	}
 
 	.code:not(.busy):has(button:first-child:active) .face {
@@ -153,5 +157,26 @@
 
 	.hitbox button {
 		flex: 1;
+	}
+
+	@media (pointer: coarse) {
+		.hitbox button:nth-child(2) {
+			visibility: hidden;
+		}
+	}
+
+	@variant max-md {
+		.code {
+			width: 3rem;
+		}
+
+		.face {
+			padding: 0;
+		}
+
+		.face .selectable {
+			display: grid;
+			padding: 0;
+		}
 	}
 </style>

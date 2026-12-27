@@ -10,10 +10,12 @@
 </script>
 
 <div class={['card flex flex-col gap-5 p-10', activeCard && '[view-transition-name:active-card]']}>
-	<div>
-		<h2>{title}</h2>
-		<p class="italic">{description}</p>
-	</div>
+	{#if title || description}
+		<div>
+			<h2>{title}</h2>
+			<p class="italic">{description}</p>
+		</div>
+	{/if}
 	{#if children}
 		{@render children()}
 	{/if}

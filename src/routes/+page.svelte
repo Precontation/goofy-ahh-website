@@ -5,15 +5,15 @@
 	import { resolve } from '$app/paths';
 </script>
 
-<head>
+<svelte:head>
 	<title>Goofy ahh website</title>
-</head>
+</svelte:head>
 
 <h1>Welcome to this goofy ahh website!</h1>
 <p>Let's start with something easy.</p>
 <br />
 <Card title="What's the secret code" description="Look everywhere :)" activeCard={true}>
-	<div class="flex gap-5">
+	<div class="flex flex-col gap-5 md:flex-row">
 		<DigitsInput answer={123456} wrap={true} />
 		<SpeechBubble>
 			<p>Come back here once you've solved everything!</p>

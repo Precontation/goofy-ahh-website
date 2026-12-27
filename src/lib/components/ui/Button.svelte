@@ -27,6 +27,8 @@
 </div>
 
 <style>
+	@reference '#layout.css';
+
 	.wrapper {
 		position: relative;
 		display: inline-grid;
@@ -36,6 +38,7 @@
 
 	.button-face {
 		transition: scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+		overflow: clip;
 	}
 
 	.hitbox {
@@ -43,6 +46,7 @@
 		inset: 0;
 		border-radius: var(--radius-round);
 		opacity: 0;
+		/* background-color: red; */
 	}
 
 	.wrapper:has(.hitbox:hover) .button-face {
@@ -51,5 +55,11 @@
 
 	.wrapper:has(.hitbox:active) .button-face {
 		scale: 90%;
+	}
+
+	@variant max-md {
+		.button-face {
+			padding: 1rem;
+		}
 	}
 </style>

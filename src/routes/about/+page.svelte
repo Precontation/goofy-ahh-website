@@ -5,9 +5,9 @@
 	import BackButton from '#lib/components/ui/BackButton.svelte';
 </script>
 
-<head>
+<svelte:head>
 	<title>About - Goofy ahh website</title>
-</head>
+</svelte:head>
 
 <div class="flex gap-5">
 	<BackButton />
@@ -20,8 +20,12 @@
 	title="Who am I, exactly? (And more importantly, what's this site?)"
 	description="The names 'contation. Precontation"
 >
-	<div class="flex gap-5">
-		<img src={Avatar} alt="Precontation's avatar" class="h-75 w-75 self-center rounded-round" />
+	<div class="flex flex-col gap-5 md:flex-row">
+		<img
+			src={Avatar}
+			alt="Precontation's avatar"
+			class="aspect-square w-75 self-center rounded-round"
+		/>
 		<SpeechBubble>
 			<p>
 				Hello! I go by Precontation online, and I like making a bunch of dumb websites and projects

@@ -12,6 +12,10 @@
 }
 
 @layer base {
+	html {
+		touch-action: manipulation;
+	}
+
 	body {
 		background-color: var(--color-background);
 		color: var(--color-primary);
@@ -22,8 +26,6 @@
 		display: flex;
 		flex-direction: column;
 		min-height: 100dvh;
-
-		background: radial-gradient(blue red green);
 	}
 
 	.card {
@@ -118,5 +120,23 @@
 	}
 	::view-transition-new(cursor) {
 		animation: none;
+	}
+
+	@variant max-md {
+		.page {
+			margin: 1rem;
+		}
+
+		h1 {
+			font-size: xx-large;
+		}
+
+		h2 {
+			font-size: x-large;
+		}
+
+		.card {
+			padding: 2rem;
+		}
 	}
 }

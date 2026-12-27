@@ -30,9 +30,9 @@
 	}
 </script>
 
-<head>
+<svelte:head>
 	<title>Puzzle 1 - Goofy ahh website</title>
-</head>
+</svelte:head>
 
 <h1>Puzzle 1</h1>
 <p>...</p>
@@ -43,11 +43,13 @@
 	<h2 class="self-center">Enter code to reach puzzle 2:</h2>
 	<form
 		onsubmit={handleSend}
-		class="flex w-full content-center items-center justify-center gap-3 rounded-round text-3xl"
+		class="flex w-full flex-col content-center items-center justify-center gap-3 rounded-round text-3xl md:flex-row"
 	>
-		<code>
-			{page.url.origin}/2?answer=<input bind:value placeholder="Type here..." />
+		<code class="p-5 max-md:text-sm">
+			{page.url.origin}/2?answer=<input bind:value class="w-full" placeholder="Type here..." />
 		</code>
-		<Button ariaLabel="send" type="submit"><Send class="pointer-events-none" /></Button>
+		<Button ariaLabel="send" type="submit">
+			<Send class="pointer-events-none" />
+		</Button>
 	</form>
 </Card>

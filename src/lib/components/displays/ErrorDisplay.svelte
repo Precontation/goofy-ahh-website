@@ -29,7 +29,7 @@
 <br />
 <Card title={cardTitle} description={cardDescription} {activeCard}>
 	{#if gooberSpeech}
-		<div class="flex">
+		<div class="flex flex-col md:flex-row">
 			<img
 				src={GoofyGoober}
 				alt="Mascot"
