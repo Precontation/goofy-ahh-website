@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Card from '#lib/components/displays/Card.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
 	import { PUZZLE_1_CODE } from '#lib/consts/codes.ts';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -45,8 +46,8 @@
 		onsubmit={handleSend}
 		class="flex w-full flex-col content-center items-center justify-center gap-3 rounded-round text-3xl md:flex-row"
 	>
-		<code class="p-5 max-md:text-sm">
-			{page.url.origin}/2?answer=<input bind:value class="w-full" placeholder="Type here..." />
+		<code class="w-full p-5 max-md:text-sm">
+			{page.url.origin}/2?answer=<Input placeholder="Type here..." maxlength={25} bind:value />
 		</code>
 		<Button ariaLabel="send" type="submit">
 			<Send class="pointer-events-none" />
