@@ -47,7 +47,11 @@
 		class="flex w-full flex-col content-center items-center justify-center gap-3 rounded-round text-3xl md:flex-row"
 	>
 		<code class="w-full p-5 max-md:text-sm">
-			{page.url.origin}/2?answer=<Input placeholder="Type here..." maxlength={25} bind:value />
+			{page.url.origin}/2?answer=<br /><Input
+				placeholder="Type here..."
+				maxlength={25}
+				bind:value
+			/>
 		</code>
 		<Button ariaLabel="send" type="submit">
 			<Send class="pointer-events-none" />
